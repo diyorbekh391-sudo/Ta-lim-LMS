@@ -1,0 +1,6 @@
+{
+  "name": "Ta'limPro LMS - O'qituvchi va Talabalar Platformasi",
+  "description": "Kurslar, mavzular, elektron darsliklar, video darslar, topshiriqlar, testlar, guruhlar, baholash jurnali, monitoring va talabalar bilan muloqot LMS tizimi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,318 @@
+import React from 'react';
+import { useLms } from '../../context/LmsContext';
+import {
+  Eye,
+  TrendingUp,
+  Award,
+  AlertTriangle,
+  Users,
+  CheckCircle,
+  BarChart,
+  MessageSquare,
+  Sparkles,
+} from 'lucide-react';
+
+export const AnalyticsDashboard: React.FC = () => {
+  const { currentCourse, courseGradebook, students, setActiveTab } = useLms();
+
+  if (!currentCourse) return null;
+
+  const totalStudents = courseGradebook.length;
+  const passedStudents = courseGradebook.filter((g) => g.totalScore >= 60).length;
+  const passRate = totalStudents > 0 ? Math.round((passedStudents / totalStudents) * 100) : 0;
+
+  const averageTotal =
+    totalStudents > 0
+      ? Math.round(courseGradebook.reduce((acc, curr) => acc + curr.totalScore, 0) / totalStudents)
+      : 0;
+
+  const averageAttendance =
+    totalStudents > 0
+      ? Math.round(
+          courseGradebook.reduce((acc, curr) => acc + curr.attendancePercent, 0) / totalStudents
+        )
+      : 0;
+
+  // Grade distributions
+  const gradeCounts = {
+    A: courseGradebook.filter((g) => g.letterGrade === 'A').length,
+    B: courseGradebook.filter((g) => g.letterGrade === 'B').length,
+    C: courseGradebook.filter((g) => g.letterGrade === 'C').length,
+    D: courseGradebook.filter((g) => g.letterGrade === 'D').length,
+    F: courseGradebook.filter((g) => g.letterGrade === 'F').length,
+  };
+
+  // Top performers
+  const topStudents = [...courseGradebook].sort((a, b) => b.totalScore - a.totalScore).slice(0, 3);
+
+  // At risk students (totalScore < 70 or attendance < 85%)
+  const atRiskStudents = courseGradebook.filter(
+    (g) => g.totalScore < 70 || g.attendancePercent < 85
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded bg-teal-600 text-white text-xs font-bold flex items-center justify-center">
+              9
+            </span>
+            <h1 className="text-xl font-bold text-slate-900">
+              O‘quv natijalarini kuzatish (Monitoring)
+            </h1>
+          </div>
+          <p className="text-xs text-slate-500 mt-1">
+            "{currentCourse.title}" kursi bo‘yicha talabalar o‘zlashtirishi, dinamika va xavf guruhlari tahlili
+          </p>
+        </div>
+      </div>
+
+      {/* 4 Summary Stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs text-slate-500 font-medium">Umumiy O‘zlashtirish</p>
+          <div className="flex items-baseline justify-between mt-1">
+            <span className="text-2xl font-bold text-slate-900 tabular-nums">{passRate}%</span>
+            <span className="text-xs text-emerald-600 font-semibold flex items-center gap-0.5">
+              <TrendingUp className="w-3.5 h-3.5" /> Yuqori
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-400 mt-1">
+            {passedStudents} / {totalStudents} talaba ijobiy
+          </p>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs text-slate-500 font-medium">O‘rtacha Kurs Bali</p>
+          <div className="flex items-baseline justify-between mt-1">
+            <span className="text-2xl font-bold text-indigo-600 tabular-nums">
+              {averageTotal} / 100
+            </span>
+            <span className="text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-medium">
+              {totalStudents > 0 ? (averageTotal >= 86 ? 'A Reyting' : averageTotal >= 71 ? 'B Reyting' : 'C Reyting') : 'Yangi kurs'}
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-400 mt-1">
+            {totalStudents > 0 ? `Maksimal: ${Math.max(...courseGradebook.map((g) => g.totalScore))} ball` : 'Hali baholanmagan'}
+          </p>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs text-slate-500 font-medium">O‘rtacha Davomat</p>
+          <div className="flex items-baseline justify-between mt-1">
+            <span className="text-2xl font-bold text-teal-600 tabular-nums">
+              {averageAttendance}%
+            </span>
+            <span className="text-xs text-slate-500 font-medium">
+              {totalStudents > 0 ? 'Normada' : 'Kutilmoqda'}
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-400 mt-1">
+            {totalStudents > 0 ? `Qoldirilgan: ${100 - averageAttendance}%` : 'Darslar boshlanishi bilan hisoblanadi'}
+          </p>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs text-slate-500 font-medium">Eʼtibor Talab Talabalar</p>
+          <div className="flex items-baseline justify-between mt-1">
+            <span className="text-2xl font-bold text-amber-600 tabular-nums">
+              {atRiskStudents.length}
+            </span>
+            <span className="text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-medium">
+              Monitoring
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-400 mt-1">
+            {atRiskStudents.length > 0 ? 'Ko‘mak zarur' : 'Xavf aniqlanmadi'}
+          </p>
+        </div>
+      </div>
+
+      {/* Two Column: Grade Distribution & Top Leaderboard */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Left: Grade Distribution Bars */}
+        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <div>
+            <h3 className="text-sm font-bold text-slate-900">Baholar Taqsimoti (Gistogramma)</h3>
+            <p className="text-xs text-slate-500">
+              Talabalarning fan bo‘yicha to‘plagan yakuniy reyting natijalari
+            </p>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            {[
+              {
+                letter: 'A',
+                label: 'Aʼlo (90–100 ball)',
+                count: gradeCounts.A,
+                color: 'bg-emerald-500',
+              },
+              {
+                letter: 'B',
+                label: 'Yaxshi (80–89 ball)',
+                count: gradeCounts.B,
+                color: 'bg-blue-500',
+              },
+              {
+                letter: 'C',
+                label: 'Qoniqarli (70–79 ball)',
+                count: gradeCounts.C,
+                color: 'bg-amber-500',
+              },
+              {
+                letter: 'D',
+                label: 'Yetarli (60–69 ball)',
+                count: gradeCounts.D,
+                color: 'bg-orange-500',
+              },
+              {
+                letter: 'F',
+                label: 'Qoniqarsiz (<60 ball)',
+                count: gradeCounts.F,
+                color: 'bg-rose-500',
+              },
+            ].map((item) => {
+              const percent = totalStudents > 0 ? Math.round((item.count / totalStudents) * 100) : 0;
+              return (
+                <div key={item.letter} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-700">
+                      <strong>{item.letter}</strong> — {item.label}
+                    </span>
+                    <span className="tabular-nums font-mono text-slate-500">
+                      {item.count} nafar ({percent}%)
+                    </span>
+                  </div>
+                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full ${item.color} rounded-full transition-all duration-500`}
+                      style={{ width: `${percent}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: Top Performing Leaderboard */}
+        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <div>
+            <h3 className="text-sm font-bold text-slate-900">Kursning Yetakchi Talabalari</h3>
+            <p className="text-xs text-slate-500">Muntazam faol va eng yuqori ball to‘plaganlar</p>
+          </div>
+
+          {topStudents.length === 0 ? (
+            <div className="py-8 text-center bg-slate-50/70 rounded-lg border border-dashed border-slate-200">
+              <Award className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+              <p className="text-xs font-semibold text-slate-600">Hozircha baholangan talabalar yo‘q</p>
+              <p className="text-[11px] text-slate-400 mt-1 max-w-xs mx-auto">
+                Haqiqiy talabalar test topshirishi yoki topshiriqlari tekshirilishi bilan yetakchilar ro‘yxati bu yerda shakllanadi.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {topStudents.map((std, idx) => (
+                <div
+                  key={std.id}
+                  className="p-3 rounded-lg border border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
+                        idx === 0
+                          ? 'bg-amber-100 text-amber-800'
+                          : idx === 1
+                          ? 'bg-slate-200 text-slate-800'
+                          : 'bg-amber-50 text-amber-700'
+                      }`}
+                    >
+                      {idx + 1}
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-900">{std.studentName}</h4>
+                      <span className="text-[10px] text-slate-500 bg-white border border-slate-200 px-1.5 py-0.2 rounded font-medium">
+                        {std.studentGroup}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-sm font-bold text-indigo-700 tabular-nums">
+                      {std.totalScore} ball
+                    </span>
+                    <p className="text-[10px] text-emerald-600 font-medium">Baho: {std.letterGrade}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('gradebook')}
+              className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
+            >
+              To‘liq reyting jurnalini ko‘rish →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* At-Risk Students Alerts Section */}
+      <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-500" />
+            <h3 className="text-sm font-bold text-slate-900">
+              Monitoring: Qo‘shimcha Ko‘mak Talab Qiluvchi Talabalar
+            </h3>
+          </div>
+          <span className="text-xs text-slate-400">{atRiskStudents.length} nafar talaba</span>
+        </div>
+
+        {atRiskStudents.length === 0 ? (
+          <p className="text-xs text-slate-500 p-4 bg-emerald-50 rounded-lg text-emerald-800">
+            Barcha talabalar o‘quv dasturini meʼyorida o‘zlashtirmoqda, qarzdorliklar mavjud emas.
+          </p>
+        ) : (
+          <div className="divide-y divide-slate-100">
+            {atRiskStudents.map((std) => (
+              <div
+                key={std.id}
+                className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-slate-900">{std.studentName}</span>
+                    <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium">
+                      {std.studentGroup}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Davomat: <span className="text-amber-600 font-bold">{std.attendancePercent}%</span> ·
+                    Jami ball: <span className="text-amber-600 font-bold">{std.totalScore} ball</span> (Baho: {std.letterGrade})
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('communication')}
+                    className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>Xabar yuborish</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
