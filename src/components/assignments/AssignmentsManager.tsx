@@ -105,15 +105,15 @@ export const AssignmentsManager: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-6 h-6 rounded bg-amber-600 text-white text-xs font-bold flex items-center justify-center">
               5
             </span>
-            <h1 className="text-xl font-bold text-slate-900">Topshiriq berish va tekshirish</h1>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">Topshiriq berish va tekshirish</h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             "{currentCourse.title}" bo‘yicha amaliy vazifalar, muddatlar va talabalar ishlarini baholash
           </p>
         </div>
@@ -131,14 +131,14 @@ export const AssignmentsManager: React.FC = () => {
       </div>
 
       {/* Tabs: Assignments list vs Submissions inbox */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
         <button
           type="button"
           onClick={() => setActiveTabSub('assignments')}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             activeTabSub === 'assignments'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+              ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
           Topshiriqlar Ro‘yxati ({courseAssignments.length})
@@ -148,8 +148,8 @@ export const AssignmentsManager: React.FC = () => {
           onClick={() => setActiveTabSub('submissions')}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
             activeTabSub === 'submissions'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+              ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
           }`}
         >
           Talabalar Yuborgan Ishlar ({submissions.length})
@@ -166,24 +166,24 @@ export const AssignmentsManager: React.FC = () => {
             return (
               <div
                 key={asg.id}
-                className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs hover:border-slate-300 transition-all space-y-4"
+                className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded">
                         {asg.topicTitle}
                       </span>
-                      <span className="text-xs text-slate-400 font-mono flex items-center gap-1">
+                      <span className="text-xs text-slate-400 dark:text-slate-500 font-mono flex items-center gap-1">
                         <Calendar className="w-3 h-3" /> Muddat: {asg.dueDate}
                       </span>
-                      <span className="text-xs text-indigo-600 font-semibold flex items-center gap-1">
+                      <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-1">
                         <Award className="w-3 h-3" /> Maksimal ball: {asg.maxPoints}
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-bold text-slate-900 mt-2">{asg.title}</h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{asg.description}</p>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-2">{asg.title}</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{asg.description}</p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
@@ -199,7 +199,7 @@ export const AssignmentsManager: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActiveTabSub('submissions')}
-                        className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold transition-colors"
+                        className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors"
                       >
                         Natijalarni ko‘rish ({asgSubs.length})
                       </button>
@@ -213,7 +213,7 @@ export const AssignmentsManager: React.FC = () => {
                             deleteAssignment(asg.id);
                           }
                         }}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 rounded"
+                        className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded"
                         title="Topshiriqni o‘chirish"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -224,15 +224,15 @@ export const AssignmentsManager: React.FC = () => {
 
                 {/* Instructions list */}
                 {asg.instructions && asg.instructions.length > 0 && (
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-100">
-                    <p className="text-[11px] font-bold text-slate-700 mb-1.5">
+                  <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                    <p className="text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1.5">
                       Topshiriq talablari va ko‘rsatmalari:
                     </p>
                     <ul className="space-y-1">
                       {asg.instructions.map((inst, idx) => (
                         <li
                           key={idx}
-                          className="text-xs text-slate-600 flex items-start gap-2 leading-relaxed"
+                          className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2 leading-relaxed"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
                           <span>{inst}</span>
@@ -243,14 +243,14 @@ export const AssignmentsManager: React.FC = () => {
                 )}
 
                 {/* Submission progress */}
-                <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <span>
                     Topshirgan talabalar:{' '}
-                    <strong className="text-slate-800 tabular-nums">{asgSubs.length}</strong> nafar
+                    <strong className="text-slate-800 dark:text-slate-200 tabular-nums">{asgSubs.length}</strong> nafar
                   </span>
                   <span>
                     Tekshirilgan:{' '}
-                    <strong className="text-emerald-600 tabular-nums">{gradedCount}</strong> ta
+                    <strong className="text-emerald-600 dark:text-emerald-400 tabular-nums">{gradedCount}</strong> ta
                   </span>
                 </div>
               </div>
@@ -261,24 +261,24 @@ export const AssignmentsManager: React.FC = () => {
 
       {/* View 2: Submissions inbox */}
       {activeTabSub === 'submissions' && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
-          <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div>
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
                 Kelib tushgan yechimlar ro‘yxati
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Talabalar yuklagan fayllar va o‘qituvchi taqrizi
               </p>
             </div>
-            <span className="text-xs text-slate-500 font-medium">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               Jami: {submissions.length} ta yechim
             </span>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {submissions.length === 0 ? (
-              <div className="p-12 text-center text-xs text-slate-400">
+              <div className="p-12 text-center text-xs text-slate-400 dark:text-slate-500">
                 Hozircha hech qaysi talaba vazifa yechimini topshirmagan. Talabalar o‘z shaxsiy kabineti orqali ishlarini yuklagach, ular ushbu ro‘yxatda tekshirish uchun ko‘rinadi.
               </div>
             ) : (
@@ -287,31 +287,31 @@ export const AssignmentsManager: React.FC = () => {
                 return (
                   <div
                     key={sub.id}
-                    className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors"
+                    className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-slate-900">{sub.studentName}</span>
-                        <span className="text-[10px] font-semibold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{sub.studentName}</span>
+                        <span className="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded">
                           {sub.studentGroup}
                         </span>
-                        <span className="text-xs text-slate-500">· {asg?.title}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">· {asg?.title}</span>
                         {sub.status === 'graded' ? (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-1">
+                          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded flex items-center gap-1">
                             <Check className="w-3 h-3" /> Baholangan: {sub.score} / {sub.maxScore}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded flex items-center gap-1">
+                          <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded flex items-center gap-1">
                             <Clock className="w-3 h-3" /> Tekshirilishi kerak
                           </span>
                         )}
                       </div>
 
-                      <p className="text-xs text-slate-600 italic">"{sub.studentNotes}"</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 italic">"{sub.studentNotes}"</p>
 
-                      <div className="flex items-center gap-3 text-[11px] text-slate-400">
+                      <div className="flex items-center gap-3 text-[11px] text-slate-400 dark:text-slate-500">
                         <span className="flex items-center gap-1 font-mono">
-                          <File className="w-3 h-3 text-slate-400" />
+                          <File className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                           {sub.fileName}
                         </span>
                         <span>·</span>
@@ -319,7 +319,7 @@ export const AssignmentsManager: React.FC = () => {
                       </div>
 
                       {sub.teacherFeedback && (
-                        <div className="p-2 rounded bg-indigo-50/60 border border-indigo-100 text-[11px] text-indigo-900 mt-1">
+                        <div className="p-2 rounded bg-indigo-50/60 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-800/70 text-[11px] text-indigo-900 dark:text-indigo-200 mt-1">
                           <strong>Ustoz fikri:</strong> {sub.teacherFeedback}
                         </div>
                       )}
@@ -331,7 +331,7 @@ export const AssignmentsManager: React.FC = () => {
                         onClick={() => handleOpenGradeModal(sub)}
                         className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
                           sub.status === 'graded'
-                            ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                             : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs'
                         }`}
                       >
@@ -348,26 +348,26 @@ export const AssignmentsManager: React.FC = () => {
 
       {/* Modal: Grade Submission */}
       {selectedSubForGrading && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-md w-full border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Talaba ishini baholash</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Talaba ishini baholash</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {selectedSubForGrading.studentName} ({selectedSubForGrading.studentGroup})
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSubForGrading(null)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
               >
                 ×
               </button>
             </div>
             <form onSubmit={handleSaveGrade} className="p-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Qo‘yiladigan ball (Maksimal: {selectedSubForGrading.maxScore}) *
                 </label>
                 <input
@@ -377,12 +377,12 @@ export const AssignmentsManager: React.FC = () => {
                   required
                   value={gradeInput}
                   onChange={(e) => setGradeInput(Number(e.target.value))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold font-mono text-slate-900 focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   O‘qituvchi taqrizi va tavsiyalari (Feedback)
                 </label>
                 <textarea
@@ -390,7 +390,7 @@ export const AssignmentsManager: React.FC = () => {
                   value={feedbackInput}
                   onChange={(e) => setFeedbackInput(e.target.value)}
                   placeholder="Talabaga tavsiyalar, kamchiliklar va ijobiy jihatlar..."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
@@ -398,7 +398,7 @@ export const AssignmentsManager: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedSubForGrading(null)}
-                  className="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600"
+                  className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Bekor qilish
                 </button>
@@ -416,24 +416,24 @@ export const AssignmentsManager: React.FC = () => {
 
       {/* Modal: Student Submit Assignment */}
       {activeAsgForStudentSubmit && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-md w-full border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Vazifa yechimini topshirish</h3>
-                <p className="text-xs text-slate-500">{activeAsgForStudentSubmit.title}</p>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Vazifa yechimini topshirish</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{activeAsgForStudentSubmit.title}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveAsgForStudentSubmit(null)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
               >
                 ×
               </button>
             </div>
             <form onSubmit={handleStudentSubmit} className="p-4 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Izoh yoki GitHub havolasi *
                 </label>
                 <textarea
@@ -442,19 +442,19 @@ export const AssignmentsManager: React.FC = () => {
                   placeholder="Loyiha tavsifi, GitHub repozitoriya havolasi yoki izoh..."
                   value={studentNotes}
                   onChange={(e) => setStudentNotes(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Yuklanadigan fayl nomi (arxiv yoki kod)
                 </label>
                 <input
                   type="text"
                   value={studentFileName}
                   onChange={(e) => setStudentFileName(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
@@ -462,7 +462,7 @@ export const AssignmentsManager: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveAsgForStudentSubmit(null)}
-                  className="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600"
+                  className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Bekor qilish
                 </button>
@@ -480,21 +480,21 @@ export const AssignmentsManager: React.FC = () => {
 
       {/* Modal: Create Assignment */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-lg w-full border border-slate-200 overflow-hidden">
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">Yangi Topshiriq Berish</h3>
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-lg w-full border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Yangi Topshiriq Berish</h3>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
               >
                 ×
               </button>
             </div>
             <form onSubmit={handleCreateAssignment} className="p-4 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Topshiriq nomi *
                 </label>
                 <input
@@ -503,13 +503,13 @@ export const AssignmentsManager: React.FC = () => {
                   placeholder="Masalan: 3-Topshiriq: REST API Integratsiyasi"
                   value={asgTitle}
                   onChange={(e) => setAsgTitle(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Topshirish muddati (Dedlayn)
                   </label>
                   <input
@@ -517,24 +517,24 @@ export const AssignmentsManager: React.FC = () => {
                     required
                     value={asgDueDate}
                     onChange={(e) => setAsgDueDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Maksimal ball
                   </label>
                   <input
                     type="number"
                     value={asgMaxPoints}
                     onChange={(e) => setAsgMaxPoints(Number(e.target.value))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Topshiriq maqsadi
                 </label>
                 <textarea
@@ -542,19 +542,19 @@ export const AssignmentsManager: React.FC = () => {
                   placeholder="Ushbu vazifani bajarish orqali talaba nimalarni mustahkamlaydi..."
                   value={asgDesc}
                   onChange={(e) => setAsgDesc(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Qo‘shimcha talablar (Har bir satrda bittadan ko‘rsatma)
                 </label>
                 <textarea
                   rows={3}
                   value={asgInstructions}
                   onChange={(e) => setAsgInstructions(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500 font-mono"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500 font-mono"
                 />
               </div>
 
@@ -562,7 +562,7 @@ export const AssignmentsManager: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600"
+                  className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Bekor qilish
                 </button>

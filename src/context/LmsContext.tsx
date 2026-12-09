@@ -187,6 +187,11 @@ interface LmsContextType {
   // Notifications
   notification: string | null;
   showNotification: (msg: string) => void;
+
+  // Theme (Light / Dark mode)
+  theme: 'light' | 'dark';
+  setTheme: (theme: 'light' | 'dark') => void;
+  toggleTheme: () => void;
 }
 
 const LmsContext = createContext<LmsContextType | undefined>(undefined);
@@ -232,6 +237,20 @@ export const LmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [activeBookForReading, setActiveBookForReading] = useState<EBook | null>(null);
   const [activeVideoForWatching, setActiveVideoForWatching] = useState<VideoLesson | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
+
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('talimpro_theme_v1');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('talimpro_theme_v1', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // States
   const [courses, setCourses] = useState<Course[]>(() => {
@@ -1531,6 +1550,9 @@ export const LmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addAnnouncementReply,
         notification,
         showNotification,
+        theme,
+        setTheme,
+        toggleTheme,
       }}
     >
       {children}

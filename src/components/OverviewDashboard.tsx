@@ -64,7 +64,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Yangi fanlar, o‘quv rejasi va kurs parametrlarini sozlash',
       icon: PlusCircle,
       tab: 'courses',
-      accent: 'text-indigo-600 bg-indigo-50 border-indigo-200',
+      accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800/70',
       stat: `${courses.length} ta faol kurs`,
     },
     {
@@ -73,7 +73,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Modullar, o‘quv mavzulari, maʼruzalar va sillabus',
       icon: FileText,
       tab: 'curriculum',
-      accent: 'text-blue-600 bg-blue-50 border-blue-200',
+      accent: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800/70',
       stat: `${courseModules.length} ta modul`,
     },
     {
@@ -82,7 +82,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Raqamli o‘quv qo‘llanmalar, PDF darsliklar va o‘qish zali',
       icon: BookOpen,
       tab: 'textbooks',
-      accent: 'text-purple-600 bg-purple-50 border-purple-200',
+      accent: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 border-purple-200 dark:border-purple-800/70',
       stat: `${courseEBooks.length} ta darslik`,
     },
     {
@@ -91,7 +91,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Mavzuli video darslar, vaqt kodlari va transkriptlar',
       icon: Video,
       tab: 'videos',
-      accent: 'text-rose-600 bg-rose-50 border-rose-200',
+      accent: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800/70',
       stat: `${courseVideos.length} ta video`,
     },
     {
@@ -100,7 +100,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Amaliy vazifalar, muddatlar va talaba ishlarini tekshirish',
       icon: FileCheck,
       tab: 'assignments',
-      accent: 'text-amber-600 bg-amber-50 border-amber-200',
+      accent: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800/70',
       stat: `${courseAssignments.length} ta topshiriq`,
     },
     {
@@ -109,7 +109,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Oraliq va yakuniy testlar, avtomatik baholash tizimi',
       icon: CheckCircle2,
       tab: 'quizzes',
-      accent: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+      accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/70',
       stat: `${courseQuizzes.length} ta test sinovi`,
     },
     {
@@ -118,7 +118,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Akademik guruhlar, oqimlar va talabalar ro‘yxati',
       icon: Users2,
       tab: 'groups',
-      accent: 'text-cyan-600 bg-cyan-50 border-cyan-200',
+      accent: 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border-cyan-200 dark:border-cyan-800/70',
       stat: `${groups.length} ta guruh`,
     },
     {
@@ -127,7 +127,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Elektron jurnal, ballar, davomat va reyting hisoboti',
       icon: BarChart3,
       tab: 'gradebook',
-      accent: 'text-orange-600 bg-orange-50 border-orange-200',
+      accent: 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/60 border-orange-200 dark:border-orange-800/70',
       stat: `${courseGradebook.length} talaba jurnalda`,
     },
     {
@@ -136,7 +136,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'O‘zlashtirish tahlili, reytinglar va monitoring grafiklari',
       icon: Eye,
       tab: 'analytics',
-      accent: 'text-teal-600 bg-teal-50 border-teal-200',
+      accent: 'text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 border-teal-200 dark:border-teal-800/70',
       stat: `${averageGrade}% o‘rtacha ball`,
     },
     {
@@ -145,7 +145,7 @@ export const OverviewDashboard: React.FC = () => {
       description: 'Jonli chat, kurs eʼlonlari va savol-javob maydoni',
       icon: MessageSquare,
       tab: 'communication',
-      accent: 'text-pink-600 bg-pink-50 border-pink-200',
+      accent: 'text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/60 border-pink-200 dark:border-pink-800/70',
       stat: 'Faol forum',
     },
   ];
@@ -194,59 +194,59 @@ export const OverviewDashboard: React.FC = () => {
 
       {/* 4 Stat Overview Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200">
-          <p className="text-xs text-slate-500 font-medium">Jami Talabalar</p>
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Jami Talabalar</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-2xl font-bold text-slate-900 tabular-nums">
+            <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
               {currentCourse.enrolledStudentsCount}
             </span>
-            <span className="text-xs text-emerald-600 font-medium flex items-center gap-0.5">
+            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-0.5">
               <TrendingUp className="w-3.5 h-3.5" />
               Faol
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">{groups.length} ta guruh biriktirilgan</p>
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">{groups.length} ta guruh biriktirilgan</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200">
-          <p className="text-xs text-slate-500 font-medium">Tekshirilishi kerak bo‘lgan ishlar</p>
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Tekshirilishi kerak bo‘lgan ishlar</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-2xl font-bold text-amber-600 tabular-nums">
+            <span className="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">
               {pendingSubmissions.length}
             </span>
-            <span className="text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-medium">
+            <span className="text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded font-medium">
               Kutilmoqda
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">{gradedSubmissions.length} ta tekshirildi</p>
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">{gradedSubmissions.length} ta tekshirildi</p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200">
-          <p className="text-xs text-slate-500 font-medium">O‘rtacha O‘zlashtirish</p>
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">O‘rtacha O‘zlashtirish</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-2xl font-bold text-indigo-600 tabular-nums">
+            <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
               {averageGrade} / 100
             </span>
-            <span className="text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-medium">
+            <span className="text-xs text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded font-medium">
               {courseGradebook.length > 0 ? (averageGrade >= 86 ? 'A Reyting' : 'B Reyting') : 'Yangi kurs'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
             {courseGradebook.length > 0
               ? `Davomat: ${Math.round(courseGradebook.reduce((a, b) => a + b.attendancePercent, 0) / courseGradebook.length)}%`
               : 'O‘quv yili boshlanishi'}
           </p>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200">
-          <p className="text-xs text-slate-500 font-medium">O‘quv Materiallari</p>
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">O‘quv Materiallari</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-2xl font-bold text-slate-900 tabular-nums">
+            <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
               {courseModules.length + courseEBooks.length + courseVideos.length}
             </span>
-            <span className="text-xs text-slate-500 font-medium">Jami resurs</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Jami resurs</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
             {courseVideos.length} video · {courseEBooks.length} darslik
           </p>
         </div>
@@ -259,10 +259,10 @@ export const OverviewDashboard: React.FC = () => {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
               LMS da O‘qituvchi Imkoniyatlari (10 ta yo‘nalish)
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Rasm talablaridagi barcha o‘quv jarayonlari to‘liq integratsiya qilingan
             </p>
           </div>
@@ -276,28 +276,28 @@ export const OverviewDashboard: React.FC = () => {
                 key={item.number}
                 type="button"
                 onClick={() => setActiveTab(item.tab)}
-                className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-xs transition-all group flex flex-col justify-between"
+                className="text-left bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-xs transition-all group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center justify-center">
                       {item.number}
                     </span>
                     <div className={`p-1.5 rounded-lg border ${item.accent}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-slate-700">{item.stat}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 transition-transform group-hover:translate-x-0.5" />
+                <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">{item.stat}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-transform group-hover:translate-x-0.5" />
                 </div>
               </button>
             );
@@ -308,28 +308,28 @@ export const OverviewDashboard: React.FC = () => {
       {/* Two Column Section: Recent Student Submissions & Course Quick Access */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Pending Submissions needing Teacher's Grade */}
-        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Topshiriqlar: Tekshirish Kutilayotgan Ishlar
               </h3>
-              <p className="text-xs text-slate-500">Talabalar yuborgan oxirgi yechimlar</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Talabalar yuborgan oxirgi yechimlar</p>
             </div>
             <button
               type="button"
               onClick={() => setActiveTab('assignments')}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300"
             >
               Barchasini ko‘rish →
             </button>
           </div>
 
           {submissions.length === 0 ? (
-            <div className="py-8 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
-              <FileCheck className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-              <p className="text-xs font-semibold text-slate-600">Tekshirilishi kerak bo‘lgan ishlar yo‘q</p>
-              <p className="text-[11px] text-slate-400 mt-1">
+            <div className="py-8 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-dashed border-slate-200 dark:border-slate-700">
+              <FileCheck className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">Tekshirilishi kerak bo‘lgan ishlar yo‘q</p>
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                 Talabalar topshiriq topshirganda ushbu qutida tekshirish uchun ko‘rinadi.
               </p>
             </div>
@@ -340,30 +340,30 @@ export const OverviewDashboard: React.FC = () => {
                 return (
                   <div
                     key={sub.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors gap-3"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors gap-3"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         {sub.studentName.charAt(0)}
                       </div>
                       <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-900">{sub.studentName}</span>
-                          <span className="text-[10px] text-slate-500 bg-slate-200/70 px-1.5 py-0.2 rounded font-medium">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{sub.studentName}</span>
+                          <span className="text-[10px] text-slate-500 dark:text-slate-300 bg-slate-200/70 dark:bg-slate-700 px-1.5 py-0.2 rounded font-medium">
                             {sub.studentGroup}
                           </span>
                           {sub.status === 'graded' ? (
-                            <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5">
+                            <span className="text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5">
                               <Check className="w-3 h-3" /> Baholandi: {sub.score}/{sub.maxScore}
                             </span>
                           ) : (
-                            <span className="text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5">
+                            <span className="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5">
                               <Clock className="w-3 h-3" /> Tekshirilmagan
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-600 mt-0.5">{asg?.title || 'Topshiriq'}</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">{sub.submittedAt}</p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{asg?.title || 'Topshiriq'}</p>
+                        <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">{sub.submittedAt}</p>
                       </div>
                     </div>
 
@@ -371,7 +371,7 @@ export const OverviewDashboard: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActiveTab('assignments')}
-                        className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold transition-colors"
+                        className="px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold transition-colors"
                       >
                         {sub.status === 'graded' ? 'Qayta ko‘rish' : 'Baholash'}
                       </button>
@@ -384,10 +384,10 @@ export const OverviewDashboard: React.FC = () => {
         </div>
 
         {/* Right: Active Groups & Quick Links */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Biriktirilgan Guruhlar</h3>
-            <p className="text-xs text-slate-500">Ushbu kursda tahsil olayotgan talabalar</p>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Biriktirilgan Guruhlar</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Ushbu kursda tahsil olayotgan talabalar</p>
           </div>
 
           <div className="space-y-2">
@@ -396,24 +396,24 @@ export const OverviewDashboard: React.FC = () => {
               return (
                 <div
                   key={grp.id}
-                  className="p-3 rounded-lg border border-slate-100 bg-slate-50/60 flex items-center justify-between gap-2"
+                  className="p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-900">{grp.code}</span>
-                      <span className="text-[10px] text-slate-500">{grp.semester}-semestr</span>
+                      <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{grp.code}</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400">{grp.semester}-semestr</span>
                       {grp.zoomSession?.isLive && (
-                        <span className="text-[10px] font-semibold text-emerald-700">· Jonli Zoom</span>
+                        <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">· Jonli Zoom</span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500 truncate max-w-[160px]">{grp.name}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[160px]">{grp.name}</p>
                   </div>
                   <div className="flex items-center gap-2.5 shrink-0">
                     <div className="text-right">
-                      <span className="text-xs font-bold text-slate-900 tabular-nums">
+                      <span className="text-xs font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                         {memberCount} ta
                       </span>
-                      <p className="text-[10px] text-slate-400">talaba</p>
+                      <p className="text-[10px] text-slate-400 dark:text-slate-500">talaba</p>
                     </div>
                     <button
                       type="button"
@@ -421,7 +421,7 @@ export const OverviewDashboard: React.FC = () => {
                       className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
                         grp.zoomSession?.isLive
                           ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                          : 'bg-blue-50 hover:bg-blue-100 text-blue-700'
+                          : 'bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300'
                       }`}
                       title={`${grp.code} guruhining Zoom dars xonasi`}
                     >
@@ -438,7 +438,7 @@ export const OverviewDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('groups')}
-              className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
+              className="w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors"
             >
               Guruhlarni boshqarish →
             </button>

@@ -17,10 +17,12 @@ import {
   Users2,
   Sparkles,
   School,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 export const AuthPage: React.FC = () => {
-  const { login, registerUser, accounts, groups, departments } = useLms();
+  const { login, registerUser, accounts, groups, departments, theme, toggleTheme } = useLms();
 
   const [authMode, setAuthMode] = useState<'login' | 'register'>(
     accounts.length === 0 ? 'register' : 'login'
@@ -115,8 +117,8 @@ export const AuthPage: React.FC = () => {
   const strength = getPasswordStrength(regPassword);
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="max-w-4xl w-full bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-8 transition-colors">
+      <div className="max-w-4xl w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Visual Column */}
         <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 flex flex-col justify-between relative overflow-hidden">
           {/* Subtle background glow */}
@@ -176,39 +178,55 @@ export const AuthPage: React.FC = () => {
         </div>
 
         {/* Right Form Column */}
-        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-white dark:bg-slate-900">
           <div>
-            {/* Top Mode Segmented Switcher */}
-            <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 mb-6">
+            {/* Top Mode Segmented Switcher + Theme Toggle */}
+            <div className="flex items-center gap-2 mb-6">
+              <div className="flex-1 flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode('login');
+                    setLoginError(null);
+                    setRegError(null);
+                  }}
+                  className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+                    authMode === 'login'
+                      ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Tizimga Kirish
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode('register');
+                    setLoginError(null);
+                    setRegError(null);
+                  }}
+                  className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+                    authMode === 'register'
+                      ? 'bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Ro‘yxatdan O‘tish
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => {
-                  setAuthMode('login');
-                  setLoginError(null);
-                  setRegError(null);
-                }}
-                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                  authMode === 'login'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                onClick={toggleTheme}
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors shrink-0"
+                title={theme === 'dark' ? 'Kunduzgi rejim' : 'Tungi rejim'}
+                aria-label={theme === 'dark' ? 'Kunduzgi rejim' : 'Tungi rejim'}
               >
-                Tizimga Kirish
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('register');
-                  setLoginError(null);
-                  setRegError(null);
-                }}
-                className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                  authMode === 'register'
-                    ? 'bg-white text-indigo-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Ro‘yxatdan O‘tish
+                {theme === 'dark' ? (
+                  <Sun className="w-4 h-4 text-amber-400" />
+                ) : (
+                  <Moon className="w-4 h-4 text-indigo-600" />
+                )}
               </button>
             </div>
 
@@ -216,18 +234,18 @@ export const AuthPage: React.FC = () => {
             {authMode === 'login' && (
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Platformaga Kirish</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Platformaga Kirish</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     LMS tizimiga kirish uchun ro‘yxatdan o‘tgan email yoki telefon va parolingizni kiriting
                   </p>
                 </div>
 
                 {accounts.length === 0 && (
-                  <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold">Tizimda hali hisoblar mavjud emas</p>
-                      <p className="text-[11px] text-amber-700 mt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-0.5 leading-relaxed">
                         LMS platformasi endigina ishga tushirildi. Tizimga kirishdan avval "Ro‘yxatdan O‘tish" bo‘limi orqali yangi hisobingizni oching.
                       </p>
                     </div>
@@ -235,8 +253,8 @@ export const AuthPage: React.FC = () => {
                 )}
 
                 {loginError && (
-                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs text-rose-800 dark:text-rose-200 flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <p className="font-semibold">{loginError}</p>
                       <button
@@ -245,7 +263,7 @@ export const AuthPage: React.FC = () => {
                           setAuthMode('register');
                           setLoginError(null);
                         }}
-                        className="text-[11px] text-rose-700 font-bold underline hover:text-rose-900 block"
+                        className="text-[11px] text-rose-700 dark:text-rose-300 font-bold underline hover:text-rose-900 dark:hover:text-rose-100 block"
                       >
                         Hali ro‘yxatdan o‘tmaganmisiz? Yangi hisob ochish →
                       </button>
@@ -255,7 +273,7 @@ export const AuthPage: React.FC = () => {
 
                 <form onSubmit={handleLoginSubmit} className="space-y-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       Email yoki Telefon raqami *
                     </label>
                     <div className="relative">
@@ -266,20 +284,20 @@ export const AuthPage: React.FC = () => {
                         placeholder="masalan: foydalanuvchi@tatu.uz yoki +998 90..."
                         value={loginIdentifier}
                         onChange={(e) => setLoginIdentifier(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                        className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-semibold text-slate-700">Parol *</label>
+                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Parol *</label>
                       <button
                         type="button"
                         onClick={() =>
                           setLoginError('Parolni unutgan bo‘lsangiz, tizim maʼmuriga murojaat qiling yoki yangi hisob oching.')
                         }
-                        className="text-[11px] text-indigo-600 hover:text-indigo-800 font-medium"
+                        className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-medium"
                       >
                         Parolni unutdingizmi?
                       </button>
@@ -292,12 +310,12 @@ export const AuthPage: React.FC = () => {
                         placeholder="Parolingizni kiriting"
                         value={loginPassword}
                         onChange={(e) => setLoginPassword(e.target.value)}
-                        className="w-full pl-9 pr-9 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                        className="w-full pl-9 pr-9 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
                       />
                       <button
                         type="button"
                         onClick={() => setShowLoginPassword(!showLoginPassword)}
-                        className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                        className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                         title={showLoginPassword ? "Parolni yashirish" : "Parolni ko'rsatish"}
                       >
                         {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -313,7 +331,7 @@ export const AuthPage: React.FC = () => {
                         onChange={(e) => setRememberMe(e.target.checked)}
                         className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
                       />
-                      <span className="text-xs text-slate-600">Meni eslab qol</span>
+                      <span className="text-xs text-slate-600 dark:text-slate-300">Meni eslab qol</span>
                     </label>
                   </div>
 
@@ -328,15 +346,15 @@ export const AuthPage: React.FC = () => {
                 </form>
 
                 {/* Not registered prompt */}
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-                  <span className="text-slate-600">LMS da hisobingiz yo‘qmi?</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
+                  <span className="text-slate-600 dark:text-slate-300">LMS da hisobingiz yo‘qmi?</span>
                   <button
                     type="button"
                     onClick={() => {
                       setAuthMode('register');
                       setLoginError(null);
                     }}
-                    className="font-bold text-indigo-600 hover:text-indigo-800"
+                    className="font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300"
                   >
                     Ro‘yxatdan o‘tish →
                   </button>
@@ -348,15 +366,15 @@ export const AuthPage: React.FC = () => {
             {authMode === 'register' && (
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Yangi Hisob Ochish (Registratsiya)</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Yangi Hisob Ochish (Registratsiya)</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     LMS dasturidan foydalanish uchun o‘zingizning real maʼlumotlaringizni to‘ldiring
                   </p>
                 </div>
 
                 {accounts.length === 0 && (
-                  <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 text-xs text-indigo-900 dark:text-indigo-200 flex items-start gap-2.5">
+                    <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                     <p className="leading-relaxed">
                       <strong>Xush kelibsiz!</strong> Platforma hozircha toza holatda. Ro‘yxatdan o‘tishda faqat <strong>Talaba</strong> yoki <strong>O‘qituvchi</strong> sifatida hisob oching. Birinchi ro‘yxatdan o‘tgan o‘qituvchi avtomatik Admin paneliga kirish huquqini ham oladi.
                     </p>
@@ -364,15 +382,15 @@ export const AuthPage: React.FC = () => {
                 )}
 
                 {regError && (
-                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs text-rose-800 dark:text-rose-200 flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                     <p className="font-semibold">{regError}</p>
                   </div>
                 )}
 
                 {/* Role Selection Cards (Only Talaba & O'qituvchi) */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                     Tizimdagi rolingizni tanlang *
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -381,15 +399,15 @@ export const AuthPage: React.FC = () => {
                       onClick={() => setRegRole('student')}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         regRole === 'student'
-                          ? 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-500 shadow-2xs'
-                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                          ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/60 ring-1 ring-indigo-500 shadow-2xs'
+                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 mb-1">
-                        <Users2 className={`w-4 h-4 ${regRole === 'student' ? 'text-indigo-600' : 'text-slate-400'}`} />
-                        <span className="text-xs font-bold text-slate-900">Talaba</span>
+                        <Users2 className={`w-4 h-4 ${regRole === 'student' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`} />
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Talaba</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-tight">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
                         Darslar, topshiriq, test va Zoom mashg‘ulotlar
                       </p>
                     </button>
@@ -399,15 +417,15 @@ export const AuthPage: React.FC = () => {
                       onClick={() => setRegRole('teacher')}
                       className={`p-3 rounded-xl border text-left transition-all ${
                         regRole === 'teacher'
-                          ? 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-500 shadow-2xs'
-                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                          ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/60 ring-1 ring-indigo-500 shadow-2xs'
+                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 mb-1">
-                        <GraduationCap className={`w-4 h-4 ${regRole === 'teacher' ? 'text-indigo-600' : 'text-slate-400'}`} />
-                        <span className="text-xs font-bold text-slate-900">O‘qituvchi</span>
+                        <GraduationCap className={`w-4 h-4 ${regRole === 'teacher' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`} />
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100">O‘qituvchi</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-tight">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
                         Kurs, mavzular joylash, baholash va boshqaruv
                       </p>
                     </button>
@@ -416,7 +434,7 @@ export const AuthPage: React.FC = () => {
 
                 <form onSubmit={handleRegisterSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                       To‘liq F.I.Sh. (Ism va Familiyangiz) *
                     </label>
                     <div className="relative">
@@ -427,14 +445,14 @@ export const AuthPage: React.FC = () => {
                         placeholder="Masalan: Sardor Rustamov"
                         value={regFullName}
                         onChange={(e) => setRegFullName(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
+                        className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Email manzil *
                       </label>
                       <div className="relative">
@@ -445,13 +463,13 @@ export const AuthPage: React.FC = () => {
                           placeholder="pochta@edu.uz"
                           value={regEmail}
                           onChange={(e) => setRegEmail(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Telefon raqam *
                       </label>
                       <div className="relative">
@@ -462,7 +480,7 @@ export const AuthPage: React.FC = () => {
                           placeholder="+998 90 123 45 67"
                           value={regPhone}
                           onChange={(e) => setRegPhone(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 font-mono"
+                          className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 font-mono"
                         />
                       </div>
                     </div>
@@ -471,7 +489,7 @@ export const AuthPage: React.FC = () => {
                   {/* Role Specific Fields */}
                   {regRole === 'student' ? (
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Akademik Guruhni Tanlang *
                       </label>
                       <div className="relative">
@@ -479,7 +497,7 @@ export const AuthPage: React.FC = () => {
                         <select
                           value={regGroupId}
                           onChange={(e) => setRegGroupId(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                         >
                           {groups.map((g) => (
                             <option key={g.id} value={g.id}>
@@ -492,13 +510,13 @@ export const AuthPage: React.FC = () => {
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                           Kafedra
                         </label>
                         <select
                           value={regDepartment}
                           onChange={(e) => setRegDepartment(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
+                          className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                         >
                           {departments.map((d) => (
                             <option key={d.id} value={d.name}>
@@ -509,13 +527,13 @@ export const AuthPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                           Ilmiy Daraja / Lavozim
                         </label>
                         <select
                           value={regDegree}
                           onChange={(e) => setRegDegree(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
+                          className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                         >
                           <option value="Assistent">Assistent O‘qituvchi</option>
                           <option value="Katta O‘qituvchi">Katta O‘qituvchi</option>
@@ -529,7 +547,7 @@ export const AuthPage: React.FC = () => {
                   {/* Password & Confirm */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Parol yarating *
                       </label>
                       <div className="relative">
@@ -540,12 +558,12 @@ export const AuthPage: React.FC = () => {
                           placeholder="Kamida 6 belgi"
                           value={regPassword}
                           onChange={(e) => setRegPassword(e.target.value)}
-                          className="w-full pl-9 pr-9 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-9 pr-9 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                         />
                         <button
                           type="button"
                           onClick={() => setShowRegPassword(!showRegPassword)}
-                          className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                          className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                         >
                           {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -553,7 +571,7 @@ export const AuthPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Parolni tasdiqlang *
                       </label>
                       <div className="relative">
@@ -564,7 +582,7 @@ export const AuthPage: React.FC = () => {
                           placeholder="Parolni qayta tering"
                           value={regConfirmPassword}
                           onChange={(e) => setRegConfirmPassword(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                         />
                       </div>
                     </div>
@@ -573,24 +591,24 @@ export const AuthPage: React.FC = () => {
                   {/* Password Strength Indicator */}
                   {regPassword && (
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] text-slate-500">
+                      <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
                         <span>Parol mustahkamligi:</span>
                         <span className="font-semibold">{strength.text}</span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden flex gap-1">
+                      <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex gap-1">
                         <div
                           className={`h-full flex-1 rounded-full ${
-                            strength.score >= 1 ? strength.color : 'bg-slate-200'
+                            strength.score >= 1 ? strength.color : 'bg-slate-200 dark:bg-slate-700'
                           }`}
                         />
                         <div
                           className={`h-full flex-1 rounded-full ${
-                            strength.score >= 2 ? strength.color : 'bg-slate-200'
+                            strength.score >= 2 ? strength.color : 'bg-slate-200 dark:bg-slate-700'
                           }`}
                         />
                         <div
                           className={`h-full flex-1 rounded-full ${
-                            strength.score >= 3 ? strength.color : 'bg-slate-200'
+                            strength.score >= 3 ? strength.color : 'bg-slate-200 dark:bg-slate-700'
                           }`}
                         />
                       </div>
@@ -605,7 +623,7 @@ export const AuthPage: React.FC = () => {
                         onChange={(e) => setAgreedTerms(e.target.checked)}
                         className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5 mt-0.5"
                       />
-                      <span className="text-[11px] text-slate-600 leading-snug">
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
                         Universitet taʼlim nizomi va axborot xavfsizligi qoidalariga to‘liq roziman
                       </span>
                     </label>
@@ -622,7 +640,7 @@ export const AuthPage: React.FC = () => {
                 </form>
 
                 <div className="text-center pt-1">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     Akkauntingiz bormi?{' '}
                     <button
                       type="button"
@@ -630,7 +648,7 @@ export const AuthPage: React.FC = () => {
                         setAuthMode('login');
                         setRegError(null);
                       }}
-                      className="text-indigo-600 font-bold hover:underline"
+                      className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
                     >
                       Tizimga kiring
                     </button>

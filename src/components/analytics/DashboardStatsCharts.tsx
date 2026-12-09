@@ -126,31 +126,31 @@ export const DashboardStatsCharts: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Chart 1: Courses Count & Per-Course Breakdown */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-indigo-600 shrink-0" />
-              <h2 className="text-sm font-bold text-slate-900">
+              <BarChart3 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Kurslar Statistikasi ({courses.length} ta kurs)
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Faol kurslar: <span className="font-semibold text-slate-700 tabular-nums">{activeCoursesCount}</span>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Faol kurslar: <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">{activeCoursesCount}</span>
               {' · '}
-              Jami mavzular: <span className="font-semibold text-slate-700 tabular-nums">{modules.length}</span>
+              Jami mavzular: <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">{modules.length}</span>
             </p>
           </div>
 
           {/* Segmented control */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
             <button
               type="button"
               onClick={() => setCourseChartMode('resources')}
               className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 courseChartMode === 'resources'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               Resurslar
@@ -160,8 +160,8 @@ export const DashboardStatsCharts: React.FC = () => {
               onClick={() => setCourseChartMode('students')}
               className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 courseChartMode === 'students'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               Talabalar
@@ -171,13 +171,13 @@ export const DashboardStatsCharts: React.FC = () => {
 
         {/* Visual Bar Chart (SVG + Interactive Labels) */}
         {courses.length === 0 ? (
-          <div className="py-10 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
-            <BookOpen className="w-7 h-7 text-slate-300 mx-auto mb-2" />
-            <p className="text-xs font-semibold text-slate-600">Hozircha kurslar mavjud emas</p>
+          <div className="py-10 text-center bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-dashed border-slate-200 dark:border-slate-700">
+            <BookOpen className="w-7 h-7 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+            <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">Hozircha kurslar mavjud emas</p>
             <button
               type="button"
               onClick={() => setActiveTab('courses')}
-              className="mt-2 text-xs font-semibold text-indigo-600 hover:underline"
+              className="mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
             >
               Birinchi kursni yaratish →
             </button>
@@ -203,7 +203,7 @@ export const DashboardStatsCharts: React.FC = () => {
                         y1={y}
                         x2="410"
                         y2={y}
-                        stroke="#e2e8f0"
+                        className="stroke-slate-200 dark:stroke-slate-700/80"
                         strokeDasharray={step === 0 ? undefined : '3 3'}
                         strokeWidth="1"
                       />
@@ -211,7 +211,7 @@ export const DashboardStatsCharts: React.FC = () => {
                         x="22"
                         y={y + 3}
                         textAnchor="end"
-                        className="fill-slate-400 text-[9px] font-mono tabular-nums"
+                        className="fill-slate-400 dark:fill-slate-500 text-[9px] font-mono tabular-nums"
                       >
                         {val}
                       </text>
@@ -289,7 +289,7 @@ export const DashboardStatsCharts: React.FC = () => {
                         x={xCenter}
                         y={y - 6}
                         textAnchor="middle"
-                        className="fill-slate-700 text-[10px] font-bold font-mono tabular-nums"
+                        className="fill-slate-700 dark:fill-slate-200 text-[10px] font-bold font-mono tabular-nums"
                       >
                         {value}
                       </text>
@@ -299,7 +299,7 @@ export const DashboardStatsCharts: React.FC = () => {
                         x={xCenter}
                         y={142}
                         textAnchor="middle"
-                        className="fill-slate-600 text-[10px] font-semibold"
+                        className="fill-slate-600 dark:fill-slate-300 text-[10px] font-semibold"
                       >
                         {course.code}
                       </text>
@@ -310,17 +310,17 @@ export const DashboardStatsCharts: React.FC = () => {
             </div>
 
             {/* Interactive Hover Summary or Legend */}
-            <div className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <div className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
               {hoveredCourseId ? (
                 (() => {
                   const hc = courseMetrics.find((c) => c.id === hoveredCourseId);
                   if (!hc) return null;
                   return (
                     <div className="flex flex-wrap items-center justify-between w-full gap-2">
-                      <span className="font-semibold text-slate-900 truncate max-w-[220px]">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[220px]">
                         {hc.code}: {hc.title}
                       </span>
-                      <span className="font-mono tabular-nums text-slate-600">
+                      <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
                         {hc.modCount} modul · {hc.vidCount} video · {hc.bookCount} darslik ·{' '}
                         {hc.enrolledCount} talaba
                       </span>
@@ -343,7 +343,7 @@ export const DashboardStatsCharts: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <span className="text-slate-400">Kurs ustiga bosing</span>
+                  <span className="text-slate-400 dark:text-slate-500">Kurs ustiga bosing</span>
                 </div>
               )}
             </div>
@@ -352,35 +352,35 @@ export const DashboardStatsCharts: React.FC = () => {
       </div>
 
       {/* Chart 2: Student Activity & Engagement */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-teal-600 shrink-0" />
-              <h2 className="text-sm font-bold text-slate-900">
+              <Activity className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 O‘quvchilar Faolligi Monitoringi
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Jami faollik amallari:{' '}
-              <span className="font-semibold text-slate-700 tabular-nums">{totalActivityEvents}</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">{totalActivityEvents}</span>
               {' · '}
               Darslar:{' '}
-              <span className="font-semibold text-slate-700 tabular-nums">
+              <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                 {completedLessonsCount}/{totalLessonsCount}
               </span>
             </p>
           </div>
 
           {/* Mini Donut Ring Gauge for Attendance / Progress */}
-          <div className="flex items-center gap-2.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
+          <div className="flex items-center gap-2.5 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-100 dark:border-slate-700/80">
             <svg width="36" height="36" viewBox="0 0 80 80" className="-rotate-90 shrink-0">
               <circle
                 cx="40"
                 cy="40"
                 r={radius}
                 fill="none"
-                stroke="#e2e8f0"
+                className="stroke-slate-200 dark:stroke-slate-700"
                 strokeWidth="8"
               />
               <circle
@@ -396,10 +396,10 @@ export const DashboardStatsCharts: React.FC = () => {
               />
             </svg>
             <div className="leading-tight">
-              <span className="text-xs font-bold text-slate-900 font-mono tabular-nums block">
+              <span className="text-xs font-bold text-slate-900 dark:text-slate-100 font-mono tabular-nums block">
                 {avgAttendance}%
               </span>
-              <span className="text-[10px] text-slate-500">O‘rtacha davomat</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400">O‘rtacha davomat</span>
             </div>
           </div>
         </div>
@@ -424,7 +424,7 @@ export const DashboardStatsCharts: React.FC = () => {
                       y1={y}
                       x2="410"
                       y2={y}
-                      stroke="#e2e8f0"
+                      className="stroke-slate-200 dark:stroke-slate-700/80"
                       strokeDasharray={step === 0 ? undefined : '3 3'}
                       strokeWidth="1"
                     />
@@ -432,7 +432,7 @@ export const DashboardStatsCharts: React.FC = () => {
                       x="22"
                       y={y + 3}
                       textAnchor="end"
-                      className="fill-slate-400 text-[9px] font-mono tabular-nums"
+                      className="fill-slate-400 dark:fill-slate-500 text-[9px] font-mono tabular-nums"
                     >
                       {val}
                     </text>
@@ -489,60 +489,60 @@ export const DashboardStatsCharts: React.FC = () => {
                       r={isHovered ? 4 : 2.5}
                       fill={item.value === 0 ? '#94a3b8' : item.color}
                     />
-                    <text
-                      x={xCenter}
-                      y={y - 7}
-                      textAnchor="middle"
-                      className="fill-slate-700 text-[10px] font-bold font-mono tabular-nums"
-                    >
-                      {item.value}
-                    </text>
-                    <text
-                      x={xCenter}
-                      y={142}
-                      textAnchor="middle"
-                      className="fill-slate-600 text-[10px] font-medium"
-                    >
-                      {item.label}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
+                      <text
+                        x={xCenter}
+                        y={y - 7}
+                        textAnchor="middle"
+                        className="fill-slate-700 dark:fill-slate-200 text-[10px] font-bold font-mono tabular-nums"
+                      >
+                        {item.value}
+                      </text>
+                      <text
+                        x={xCenter}
+                        y={142}
+                        textAnchor="middle"
+                        className="fill-slate-600 dark:fill-slate-300 text-[10px] font-medium"
+                      >
+                        {item.label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
 
-          <div className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-            {hoveredActivityIdx !== null ? (
-              <div className="flex items-center justify-between w-full">
-                <span className="font-semibold text-slate-900">
-                  {activitySeries[hoveredActivityIdx].fullLabel}
-                </span>
-                <span className="font-mono font-bold tabular-nums text-slate-800">
-                  {activitySeries[hoveredActivityIdx].value} ta qayd
-                </span>
-              </div>
-            ) : students.length === 0 ? (
-              <div className="flex items-center justify-between w-full gap-2">
-                <span className="inline-flex items-center gap-1.5 text-slate-500">
-                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                  Talabalar ro‘yxatdan o‘tib, test va topshiriqlarni bajargach faollik o‘sadi
-                </span>
-              </div>
-            ) : (
-              <div className="flex items-center justify-between w-full">
-                <span>
-                  Faol talabalar: <strong className="tabular-nums">{students.length}</strong> nafar
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('analytics')}
-                  className="font-semibold text-teal-700 hover:underline"
-                >
-                  Batafsil monitoring →
-                </button>
-              </div>
-            )}
-          </div>
+            <div className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+              {hoveredActivityIdx !== null ? (
+                <div className="flex items-center justify-between w-full">
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    {activitySeries[hoveredActivityIdx].fullLabel}
+                  </span>
+                  <span className="font-mono font-bold tabular-nums text-slate-800 dark:text-slate-200">
+                    {activitySeries[hoveredActivityIdx].value} ta qayd
+                  </span>
+                </div>
+              ) : students.length === 0 ? (
+                <div className="flex items-center justify-between w-full gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                    <Users className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                    Talabalar ro‘yxatdan o‘tib, test va topshiriqlarni bajargach faollik o‘sadi
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between w-full">
+                  <span>
+                    Faol talabalar: <strong className="tabular-nums">{students.length}</strong> nafar
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('analytics')}
+                    className="font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                  >
+                    Batafsil monitoring →
+                  </button>
+                </div>
+              )}
+            </div>
         </div>
       </div>
     </div>

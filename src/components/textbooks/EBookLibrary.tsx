@@ -96,15 +96,15 @@ export const EBookLibrary: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-6 h-6 rounded bg-purple-600 text-white text-xs font-bold flex items-center justify-center">
               3
             </span>
-            <h1 className="text-xl font-bold text-slate-900">Elektron darslik berish (Kutubxona)</h1>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">Elektron darslik berish (Kutubxona)</h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             "{currentCourse.title}" kursi uchun raqamli o‘quv qo‘llanmalar, darsliklar va mutolaa xonasi
           </p>
         </div>
@@ -124,17 +124,17 @@ export const EBookLibrary: React.FC = () => {
       {/* Search and stats */}
       <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-2.5" />
           <input
             type="text"
             placeholder="Darslik nomi yoki muallif bo‘yicha qidirish..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
           />
         </div>
-        <p className="text-xs text-slate-500 font-medium">
-          Mavjud: <span className="font-bold text-slate-900 tabular-nums">{courseEBooks.length}</span> ta elektron qo‘llanma
+        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+          Mavjud: <span className="font-bold text-slate-900 dark:text-slate-100 tabular-nums">{courseEBooks.length}</span> ta elektron qo‘llanma
         </p>
       </div>
 
@@ -144,7 +144,7 @@ export const EBookLibrary: React.FC = () => {
           return (
             <div
               key={book.id}
-              className="bg-white rounded-xl border border-slate-200 hover:border-purple-300 transition-all flex flex-col justify-between overflow-hidden shadow-2xs"
+              className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-purple-300 dark:hover:border-purple-700 transition-all flex flex-col justify-between overflow-hidden shadow-2xs"
             >
               <div className="p-5">
                 <div className="flex items-start gap-4">
@@ -160,23 +160,23 @@ export const EBookLibrary: React.FC = () => {
                   </div>
 
                   <div className="min-w-0">
-                    <span className="text-[10px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded">
                       {book.category}
                     </span>
-                    <h3 className="text-xs font-bold text-slate-900 mt-1 line-clamp-2 leading-snug">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 mt-1 line-clamp-2 leading-snug">
                       {book.title}
                     </h3>
-                    <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                       Muallif: {book.author}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600 line-clamp-2 mt-3 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-3 leading-relaxed">
                   {book.description}
                 </p>
 
-                <div className="flex items-center gap-3 text-[11px] text-slate-400 pt-3 mt-3 border-t border-slate-100">
+                <div className="flex items-center gap-3 text-[11px] text-slate-400 dark:text-slate-500 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800">
                   <span>{book.pageCount} bet</span>
                   <span>·</span>
                   <span>{book.fileSize}</span>
@@ -186,7 +186,7 @@ export const EBookLibrary: React.FC = () => {
               </div>
 
               {/* Action Bar */}
-              <div className="p-3 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
+              <div className="p-3 bg-slate-50/70 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => {
@@ -206,7 +206,7 @@ export const EBookLibrary: React.FC = () => {
                       e.preventDefault();
                       alert(`"${book.title}" yuklab olish uchun tayyorlanmoqda... (Hajmi: ${book.fileSize})`);
                     }}
-                    className="p-1.5 text-slate-500 hover:text-purple-700 hover:bg-slate-100 rounded-md transition-colors"
+                    className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-purple-700 dark:hover:text-purple-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors"
                     title="PDF yuklab olish"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -220,7 +220,7 @@ export const EBookLibrary: React.FC = () => {
                           deleteEBook(book.id);
                         }
                       }}
-                      className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded-md transition-colors"
+                      className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors"
                       title="O‘chirish"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -235,26 +235,26 @@ export const EBookLibrary: React.FC = () => {
 
       {/* Interactive eBook Reader Modal */}
       {activeBookForReading && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full h-[90vh] flex flex-col border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-4xl w-full h-[90vh] flex flex-col border border-slate-200 dark:border-slate-800 overflow-hidden animate-in fade-in zoom-in-95">
             {/* Reader Header */}
-            <div className="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+            <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/80 flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
-                <span className="text-[10px] font-bold uppercase text-purple-700 bg-purple-100 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold uppercase text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-950/70 px-2 py-0.5 rounded">
                   Elektron Kitobxon Rejimi
                 </span>
-                <h3 className="text-sm font-bold text-slate-900 truncate mt-0.5">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate mt-0.5">
                   {activeBookForReading.title}
                 </h3>
               </div>
 
               {/* Reader Controls */}
               <div className="flex items-center gap-2 shrink-0">
-                <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 text-xs">
+                <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-0.5 text-xs">
                   <button
                     type="button"
                     onClick={() => setFontSize('sm')}
-                    className={`px-2 py-1 rounded ${fontSize === 'sm' ? 'bg-slate-100 font-bold' : 'text-slate-600'}`}
+                    className={`px-2 py-1 rounded ${fontSize === 'sm' ? 'bg-slate-100 dark:bg-slate-800 font-bold text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'}`}
                     title="Kichik shrift"
                   >
                     A-
@@ -262,7 +262,7 @@ export const EBookLibrary: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setFontSize('base')}
-                    className={`px-2 py-1 rounded ${fontSize === 'base' ? 'bg-slate-100 font-bold' : 'text-slate-600'}`}
+                    className={`px-2 py-1 rounded ${fontSize === 'base' ? 'bg-slate-100 dark:bg-slate-800 font-bold text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'}`}
                     title="O‘rtacha shrift"
                   >
                     A
@@ -270,7 +270,7 @@ export const EBookLibrary: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setFontSize('lg')}
-                    className={`px-2 py-1 rounded ${fontSize === 'lg' ? 'bg-slate-100 font-bold' : 'text-slate-600'}`}
+                    className={`px-2 py-1 rounded ${fontSize === 'lg' ? 'bg-slate-100 dark:bg-slate-800 font-bold text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'}`}
                     title="Katta shrift"
                   >
                     A+
@@ -282,8 +282,8 @@ export const EBookLibrary: React.FC = () => {
                   onClick={() => toggleBookmark(currentChapterIndex)}
                   className={`p-2 rounded-lg border transition-colors ${
                     bookmarkedPages.includes(currentChapterIndex)
-                      ? 'bg-amber-50 border-amber-300 text-amber-600'
-                      : 'bg-white border-slate-200 text-slate-500 hover:text-slate-700'
+                      ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-600 dark:text-amber-400'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                   title="Xatcho‘p qo‘yish"
                 >
@@ -293,7 +293,7 @@ export const EBookLibrary: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveBookForReading(null)}
-                  className="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition-colors"
+                  className="px-3 py-1.5 bg-slate-900 dark:bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors"
                 >
                   Yopish
                 </button>
@@ -303,8 +303,8 @@ export const EBookLibrary: React.FC = () => {
             {/* Reader Body with Chapters List and Reading Surface */}
             <div className="flex-1 flex overflow-hidden">
               {/* Left: Chapters Index */}
-              <div className="w-64 border-r border-slate-200 bg-slate-50/70 p-3 overflow-y-auto hidden md:block shrink-0">
-                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+              <div className="w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 overflow-y-auto hidden md:block shrink-0">
+                <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                   Mundarija (Boblar)
                 </p>
                 <div className="space-y-1">
@@ -315,11 +315,11 @@ export const EBookLibrary: React.FC = () => {
                       onClick={() => setCurrentChapterIndex(idx)}
                       className={`w-full text-left p-2.5 rounded-lg text-xs transition-colors flex items-start gap-2 ${
                         currentChapterIndex === idx
-                          ? 'bg-purple-100/70 text-purple-900 font-semibold border-l-3 border-purple-600'
-                          : 'text-slate-700 hover:bg-slate-100'
+                          ? 'bg-purple-100/70 dark:bg-purple-950/70 text-purple-900 dark:text-purple-200 font-semibold border border-purple-300 dark:border-purple-700'
+                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
-                      <span className="tabular-nums font-mono text-[10px] text-slate-400 mt-0.5">
+                      <span className="tabular-nums font-mono text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
                         {idx + 1}.
                       </span>
                       <span className="line-clamp-2">{ch.title}</span>
@@ -329,20 +329,20 @@ export const EBookLibrary: React.FC = () => {
               </div>
 
               {/* Right: Reading Canvas */}
-              <div className="flex-1 p-6 sm:p-10 overflow-y-auto bg-white flex flex-col justify-between">
+              <div className="flex-1 p-6 sm:p-10 overflow-y-auto bg-white dark:bg-slate-900 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
-                    <span className="text-xs font-semibold text-purple-700">
+                  <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-6">
+                    <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">
                       {activeBookForReading.chapters[currentChapterIndex]?.title}
                     </span>
-                    <span className="text-xs text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
                       Bob {currentChapterIndex + 1} / {activeBookForReading.chapters.length}
                     </span>
                   </div>
 
                   {/* Prose Area with custom font size */}
                   <div
-                    className={`text-slate-800 leading-relaxed font-serif whitespace-pre-line ${
+                    className={`text-slate-800 dark:text-slate-200 leading-relaxed font-serif whitespace-pre-line ${
                       fontSize === 'sm'
                         ? 'text-xs'
                         : fontSize === 'lg'
@@ -356,18 +356,18 @@ export const EBookLibrary: React.FC = () => {
                 </div>
 
                 {/* Bottom navigation within reader */}
-                <div className="pt-8 mt-8 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-8 mt-8 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <button
                     type="button"
                     disabled={currentChapterIndex === 0}
                     onClick={() => setCurrentChapterIndex((prev) => Math.max(0, prev - 1))}
-                    className="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 disabled:opacity-40 hover:bg-slate-50 flex items-center gap-1"
+                    className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                     <span>Oldingi bob</span>
                   </button>
 
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-slate-400 dark:text-slate-500">
                     O‘qish jarayoni: {Math.round(((currentChapterIndex + 1) / activeBookForReading.chapters.length) * 100)}%
                   </span>
 
@@ -393,21 +393,21 @@ export const EBookLibrary: React.FC = () => {
 
       {/* Modal: Add new EBook */}
       {isAddBookModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-lg w-full border border-slate-200 overflow-hidden">
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">Yangi Elektron Darslik Joylash</h3>
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-xl shadow-xl max-w-lg w-full border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Yangi Elektron Darslik Joylash</h3>
               <button
                 type="button"
                 onClick={() => setIsAddBookModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
               >
                 ×
               </button>
             </div>
             <form onSubmit={handleCreateBook} className="p-4 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Darslik nomi *
                 </label>
                 <input
@@ -416,13 +416,13 @@ export const EBookLibrary: React.FC = () => {
                   placeholder="Masalan: Axborot Xavfsizligi Nazariyasi"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Muallif(lar)
                   </label>
                   <input
@@ -430,17 +430,17 @@ export const EBookLibrary: React.FC = () => {
                     placeholder="Prof. A. Yusupov"
                     value={newAuthor}
                     onChange={(e) => setNewAuthor(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Turi / Kategoriya
                   </label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500 bg-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                   >
                     <option value="Darslik">Darslik</option>
                     <option value="O‘quv Qo‘llanma">O‘quv Qo‘llanma</option>
@@ -452,31 +452,31 @@ export const EBookLibrary: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Sahifalar soni
                   </label>
                   <input
                     type="number"
                     value={newPageCount}
                     onChange={(e) => setNewPageCount(Number(e.target.value))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Fayl hajmi
                   </label>
                   <input
                     type="text"
                     value={newFileSize}
                     onChange={(e) => setNewFileSize(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   1-Bob Sarlavhasi
                 </label>
                 <input
@@ -484,12 +484,12 @@ export const EBookLibrary: React.FC = () => {
                   placeholder="1-Bob. Fan predmeti va vazifalari"
                   value={newChapterTitle}
                   onChange={(e) => setNewChapterTitle(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   1-Bob Matni (yoki matn qisqartmasi)
                 </label>
                 <textarea
@@ -497,7 +497,7 @@ export const EBookLibrary: React.FC = () => {
                   placeholder="Elektron darslikning kirish bob matnini bu yerga joylashtiring..."
                   value={newChapterContent}
                   onChange={(e) => setNewChapterContent(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
@@ -505,7 +505,7 @@ export const EBookLibrary: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddBookModalOpen(false)}
-                  className="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600"
+                  className="px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Bekor qilish
                 </button>
